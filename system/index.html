@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務改善・システム開発 | ミモザパートナーズ合同会社</title>
+<meta name="description" content="受注管理・問い合わせ対応・見積・勤怠の仕組み化。いま使っているスプレッドシートやLINEの上に、必要な分だけ仕組みを足していきます。">
+<style>
+  /* ===== mimosa-partners.com と同一のデザイントークン ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --paper:#FBF7EE; --ink:#2A2723; --mimosa:#E3B23C; --leaf:#7C8466; --muted:#8A8270;
+    --line:#E7DFC9;
+  }
+  body{
+    font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 1.5rem; }
+
+  /* ヒーロー */
+  .hero{ padding:6rem 0 4rem; text-align:center; }
+  .hero .brand-mark{
+    display:inline-block; width:10px; height:10px; border-radius:50%;
+    background:var(--mimosa); margin-bottom:1.5rem;
+    box-shadow:16px 0 0 var(--mimosa), 8px -8px 0 var(--mimosa), -8px -8px 0 var(--mimosa), -16px 0 0 var(--mimosa);
+  }
+  .hero h1{
+    font-family:'Noto Serif JP',serif; font-weight:600;
+    font-size:clamp(28px,6vw,40px); letter-spacing:.04em; line-height:1.4;
+    margin-top:2rem; margin-bottom:1.25rem;
+  }
+  .hero .lead{ font-size:15px; color:var(--muted); letter-spacing:.02em; }
+  .hero .company{ font-size:13px; color:var(--muted); margin-top:2.5rem; letter-spacing:.08em; }
+
+  /* セクション共通 */
+  section{ padding:3.5rem 0; }
+  .eyebrow{
+    font-family:'Noto Serif JP',serif; font-size:12px; letter-spacing:.18em;
+    color:var(--mimosa); text-transform:uppercase; margin-bottom:.75rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--mimosa); }
+  h2.sec-title{
+    font-family:'Noto Serif JP',serif; font-weight:500; font-size:24px;
+    letter-spacing:.03em; margin-bottom:1.5rem; line-height:1.5;
+  }
+  .prose p{ font-size:15px; margin-bottom:1rem; color:#3a3631; }
+  .prose p:last-child{ margin-bottom:0; }
+  .divider{ height:1px; background:var(--line); border:none; }
+
+  /* 事業カード（トップページと共通） */
+  .biz{ padding:2.5rem 0; border-bottom:1px solid var(--line); }
+  .biz:last-child{ border-bottom:none; }
+  .biz-name{
+    font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600;
+    margin-bottom:.25rem; letter-spacing:.03em;
+  }
+  .biz-tag{ font-size:12px; color:var(--leaf); letter-spacing:.06em; margin-bottom:1rem; }
+  .biz-desc{ font-size:14.5px; color:#3a3631; margin-bottom:1.25rem; }
+  .biz-link{
+    display:inline-block; font-size:13px; color:var(--ink);
+    border-bottom:1.5px solid var(--mimosa); padding-bottom:2px; text-decoration:none;
+    transition:opacity .15s;
+  }
+  .biz-link:hover{ opacity:.6; }
+  .menu{ list-style:none; margin:0 0 1.25rem; padding:0; }
+  .menu li{ padding:.9rem 0; border-top:1px solid var(--line); }
+  .menu li:first-child{ border-top:none; }
+  .menu-name{
+    display:block; font-family:'Noto Serif JP',serif; font-size:15px;
+    font-weight:600; margin-bottom:.2rem; letter-spacing:.02em;
+  }
+  .menu-desc{ display:block; font-size:13.5px; color:#3a3631; }
+  .biz-links{ display:flex; flex-wrap:wrap; gap:1.5rem; }
+
+  footer{ text-align:center; padding:3rem 0 4rem; font-size:12px; color:var(--muted); letter-spacing:.06em; }
+
+  /* ===== このページで足した分 ===== */
+  .backlink{ padding:1.75rem 0 0; font-size:12px; letter-spacing:.06em; }
+  .backlink a{ color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .backlink a:hover{ color:var(--ink); }
+
+  /* 課題 */
+  .issues{ list-style:none; margin:0; padding:0; }
+  .issues li{ padding:1.1rem 0; border-top:1px solid var(--line); }
+  .issues li:first-child{ border-top:none; }
+  .issue-name{
+    display:block; font-family:'Noto Serif JP',serif; font-size:15.5px;
+    font-weight:600; margin-bottom:.25rem; letter-spacing:.02em;
+  }
+  .issue-desc{ display:block; font-size:13.5px; color:#3a3631; }
+
+  /* 進め方 */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:step; }
+  .steps li{
+    position:relative; padding:1.1rem 0 1.1rem 3rem; border-top:1px solid var(--line);
+    counter-increment:step;
+  }
+  .steps li:first-child{ border-top:none; }
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute; left:0; top:1.25rem;
+    font-family:'Noto Serif JP',serif; font-size:14px; color:var(--mimosa); letter-spacing:.06em;
+  }
+  .step-name{
+    display:block; font-family:'Noto Serif JP',serif; font-size:15.5px;
+    font-weight:600; margin-bottom:.2rem; letter-spacing:.02em;
+  }
+  .step-desc{ display:block; font-size:13.5px; color:#3a3631; }
+
+  /* 実績 */
+  .case{ padding:2rem 0; border-bottom:1px solid var(--line); }
+  .case:last-of-type{ border-bottom:none; }
+  .case-name{
+    font-family:'Noto Serif JP',serif; font-size:17px; font-weight:600;
+    margin-bottom:.25rem; letter-spacing:.03em; line-height:1.6;
+  }
+  .case-tag{ font-size:12px; color:var(--leaf); letter-spacing:.06em; margin-bottom:.9rem; }
+  .case-desc{ font-size:14px; color:#3a3631; margin-bottom:.75rem; }
+  .case-stack{ font-size:12px; color:var(--muted); letter-spacing:.02em; }
+
+  /* そのほか */
+  .others{ list-style:none; margin:0; padding:0; }
+  .others li{ padding:.75rem 0; border-top:1px solid var(--line); font-size:13.5px; color:#3a3631; }
+  .others li:first-child{ border-top:none; }
+  .others b{ font-family:'Noto Serif JP',serif; font-weight:600; color:var(--ink); }
+
+  /* 結び */
+  .closing{ background:#F5EFDF; border-radius:16px; padding:2.5rem 2rem; }
+  .closing h2{
+    font-family:'Noto Serif JP',serif; font-weight:500; font-size:22px;
+    letter-spacing:.03em; margin-bottom:1rem; line-height:1.6;
+  }
+  .closing p{ font-size:14.5px; color:#3a3631; margin-bottom:1.5rem; }
+
+  @media (max-width:480px){
+    .hero{ padding:4.5rem 0 3rem; }
+    .closing{ padding:2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="brand-mark"></span>
+    <h1>業務を、仕組みに。</h1>
+    <p class="lead">受注・問い合わせ・見積・勤怠を、<br>いま使っている道具の上で自動化します。</p>
+    <p class="company">ミモザパートナーズ合同会社</p>
+  </div>
+</header>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Approach</p>
+    <h2 class="sec-title">業務がわかる人間が、そのままつくります。</h2>
+    <div class="prose">
+      <p>システムエンジニアを経て、書籍編集者になりました。企画から制作、受注、仕入、原価、出荷まで、自分で手を動かして回してきた人間です。だから「どこがめんどうなのか」から設計を始められます。</p>
+      <p>要件を聞いて外に出す、ということをしません。打ち合わせから設計、実装、納品後の改修まで一人で担当します。伝言のあいだに仕様がずれていく、ということが起きません。</p>
+      <p>そして、新しいシステムを増やしません。すでにお使いの Google Workspace や Microsoft 365 の上に組み立てるので、月額のかかるサービスを新たに契約していただく必要はありません。現場の方に覚え直していただくことも、できるかぎり少なくします。</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Issues</p>
+    <h2 class="sec-title">こんなことが起きていませんか。</h2>
+    <ul class="issues">
+      <li>
+        <span class="issue-name">受注が分散している</span>
+        <span class="issue-desc">Excel・紙・電話・LINEに情報が散らばり、転記のたびにミスが起きる。前回の内容を探すのに時間がかかる。</span>
+      </li>
+      <li>
+        <span class="issue-name">問い合わせが人に埋もれる</span>
+        <span class="issue-desc">LINEやメールが担当者個人の端末に届き、他の人が状況を見られない。対応漏れや二重対応が起きる。</span>
+      </li>
+      <li>
+        <span class="issue-name">見積・原価が属人化している</span>
+        <span class="issue-desc">計算のしかたがベテランの頭の中にあり、その人がいないと出せない。単価を変えても反映漏れが出る。</span>
+      </li>
+      <li>
+        <span class="issue-name">毎月、集計に手作業が発生する</span>
+        <span class="issue-desc">報告や請求のたびにコピペと突き合わせ。本来やるべき仕事の時間が削られている。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Service</p>
+    <h2 class="sec-title">ご支援できる3つの領域</h2>
+    <p class="biz-desc">業務の入口から出口まで、詰まっているところだけを切り出して対応できます。全部をまとめてお引き受けする必要はありません。</p>
+    <ul class="menu">
+      <li>
+        <span class="menu-name">受注・販売管理の仕組み化</span>
+        <span class="menu-desc">得意先ごとの注文サイト、受注データの自動取り込み、注文管理表・生産指示書・請求書といった帳票の自動生成、納品や分納の進捗管理まで。</span>
+      </li>
+      <li>
+        <span class="menu-name">問い合わせ・顧客対応の一元化</span>
+        <span class="menu-desc">LINEに届いた問い合わせをチーム全員で共有し、Webの受付フォームや打ち合わせ予約、自動返信と通知、勤怠・シフトの管理まで。</span>
+      </li>
+      <li>
+        <span class="menu-name">見積・集計・帳票の自動化</span>
+        <span class="menu-desc">原価や粗利の計算、お客様ご自身で試算できる見積アプリ、請求書や検査成績書の出力、営業日を逆算したスケジュールの自動算出まで。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="sec-title">ご依頼から運用までの流れ</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-name">ヒアリング</span>
+        <span class="step-desc">いま実際にどう作業しているかを見せていただきます。資料のご用意は必要ありません。</span>
+      </li>
+      <li>
+        <span class="step-name">業務の整理</span>
+        <span class="step-desc">どこで手が止まっているか、どこを自動化すると効くかを整理してご提示します。</span>
+      </li>
+      <li>
+        <span class="step-name">設計・お見積り</span>
+        <span class="step-desc">作る範囲と進め方を決め、費用と期間をお出しします。ここまで費用はいただきません。</span>
+      </li>
+      <li>
+        <span class="step-name">開発・テスト</span>
+        <span class="step-desc">実際に動くものを早めにお渡しし、現場で使っていただきながら調整します。</span>
+      </li>
+      <li>
+        <span class="step-name">運用と改修</span>
+        <span class="step-desc">納品後も、使ううちに出てくるご要望に合わせて継続的に手を入れます。</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Works</p>
+    <h2 class="sec-title">開発実績</h2>
+    <p class="biz-desc">実際に構築し、運用されているシステムです。お取引先の情報は伏せた形で掲載しています。</p>
+
+    <div class="case">
+      <p class="case-name">受注管理システム一式の再設計</p>
+      <p class="case-tag">スポーツ用品メーカー様</p>
+      <p class="case-desc">受注の記入シートと集約シートが分かれ、取り込みが手作業になっていた現場です。記入シート側に入力補助・取り込み・取り消しのメニューを新しく開発し、母艦側のファイルはUIとロジックを分けて整理しました。あわせて、1枚のシートから注文管理表・生産指示書・集計表・請求書の4点を自動生成する仕組みを作り、操作を1画面で完結するパネルにまとめています。</p>
+      <p class="case-stack">Google Apps Script ／ Google スプレッドシート</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">得意先ごとの注文サイトを自動で生成する</p>
+      <p class="case-tag">アパレル・物販の受注業務</p>
+      <p class="case-desc">得意先ごとに注文フォームを手作業で用意していた作業を自動化しました。データベースとテンプレートを分けた構成にし、得意先を選ぶだけで専用の注文フォームができあがります。品番をキーに生産管理シートから商品情報を引き当て、カタログ品番ごとに色とサイズを集約します。注文履歴は自動で一覧に蓄積されます。</p>
+      <p class="case-stack">Google Apps Script ／ Google スプレッドシート</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">Webの受付フォームと打ち合わせ予約</p>
+      <p class="case-tag">スポーツ用品メーカー様（修理受付・制作相談）</p>
+      <p class="case-desc">電話とメールでばらばらに入っていた修理依頼と相談の受付を、Webフォームに集約しました。送信された内容はスプレッドシートに自動で記録され、カレンダーの空き枠からそのまま打ち合わせを予約できます。受付と同時にLINEの自動返信とチャットへの通知が飛ぶので、日程調整のやりとりも対応漏れもなくなりました。</p>
+      <p class="case-stack">Google Apps Script Webアプリ ／ Google カレンダー ／ LINE ／ Slack</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">お客様が自分で価格を試算できる見積アプリ</p>
+      <p class="case-tag">スポーツ用品メーカー様</p>
+      <p class="case-desc">得意先グループごとに違う掛率を自動で適用し、数量割引・納期による値引き・加工オプションを反映して価格を出します。お客様が試算した内容は、そのまま見積依頼として社内に届きます。原価や他社の価格は表示しない設計です。社内側の画面では利益率まで確認できます。</p>
+      <p class="case-stack">Google Apps Script Webアプリ ／ Google スプレッドシート ／ LINE・Slack連携</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">社内販売・得意先向けの注文フォーム</p>
+      <p class="case-tag">水産加工会社様</p>
+      <p class="case-desc">1回の注文で複数のお届け先に分けられる注文フォームです。社内向けと社外向けで価格と支払方法が切り替わり、商品ごとに宅急便・手渡し・持ち帰りと受け取り方を設定できます。在庫は注文に応じて自動で引き当てられ、受付から決済の案内、入金確認、発送通知までをメールでつないでいます。</p>
+      <p class="case-stack">Google Apps Script Webアプリ ／ Google スプレッドシート ／ Stripe</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">勤怠・シフト管理を、2社で同じ仕組みで</p>
+      <p class="case-tag">スポーツ用品メーカー様 ／ 水産加工会社様</p>
+      <p class="case-desc">通知が1件ずつ流れて全体が見えず、シフトの重複登録が起きていた現場です。打刻・シフト登録・申請・実績をWebアプリに集約し、チャットは通知専用にしました。シフトを登録した時点でその月の予想金額が出ます。1社目で作った構成のまま、別業種の会社へそのまま展開しています。</p>
+      <p class="case-stack">Google Apps Script Webアプリ ／ Google スプレッドシート ／ Slack ／ Google カレンダー</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">原価計算・見積まわりの属人化を解消する</p>
+      <p class="case-tag">製造・卸の見積業務</p>
+      <p class="case-desc">原価・納入単価・上代・粗利の計算が担当者ごとの手順になっていた試算表を整理しました。商品コードを入れると商品名と資材費のセットが自動で入り、組み合わせの過不足はその場で検知されます。商品名の表記ゆれで照合が失敗していた箇所は、コードを基準にする方式に変えました。</p>
+      <p class="case-stack">Google Apps Script ／ Google スプレッドシート（高度数式設計を含む）</p>
+    </div>
+
+    <div class="case">
+      <p class="case-name">現場のスマホ入力から、検査成績書を自動作成</p>
+      <p class="case-tag">設備工事会社様（Microsoft 365 環境）</p>
+      <p class="case-desc">回路番号・長さ・抵抗値を紙に記録し、検査成績書へ転記していた作業を置き換えました。現場ではスマートフォンから測定値を入力し、絶縁抵抗の合否は自動で判定されます。ボタン一つで検査成績書のExcelが生成され、実データ57回路での自動生成を確認しています。Google環境だけでなく、Microsoft 365 の上でも同じ考え方で構築できます。</p>
+      <p class="case-stack">Power Apps ／ Power Automate ／ Office Scripts ／ SharePoint</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Others</p>
+    <h2 class="sec-title">そのほかの自動化</h2>
+    <p class="biz-desc">いずれも自社の業務でも動かしているものです。実際の画面をそのままご覧いただけます。</p>
+    <ul class="others">
+      <li><b>手書き資料から発注書を自動作成</b>　スキャンした手書き資料から必要な項目を読み取り、発注書を作って担当者に通知します。</li>
+      <li><b>名刺の写真を読み取ってメールまで</b>　名刺を撮るだけでデータ化し、定型文とその方へのひと言を合わせたメールを自動で送ります。</li>
+      <li><b>Web上のデータを毎日自動収集</b>　API連携と自動ブラウザ操作で、対象ページの数値と画面の証跡を定期的に取得します。</li>
+      <li><b>分納・支払の進捗を可視化</b>　分割で納品される仕入について、発注・分納・支払・進捗を追える台帳を設計しました。</li>
+      <li><b>営業日を逆算してスケジュール算出</b>　土日祝と休業日を除いた営業日で、各工程の締切を自動計算します。</li>
+      <li><b>フォルダの自動作成と命名の統一</b>　案件の登録と同時に、決められた構成のフォルダ一式を自動で作成します。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Before you start</p>
+    <h2 class="sec-title">はじめる前に、お伝えしていること</h2>
+    <ul class="menu">
+      <li>
+        <span class="menu-name">1機能からで構いません</span>
+        <span class="menu-desc">いきなり全体を作り替えるのではなく、一番困っている作業を１つだけ自動化するところから始められます。効果が見えてから広げてください。</span>
+      </li>
+      <li>
+        <span class="menu-name">いまのシートは捨てません</span>
+        <span class="menu-desc">運用中のスプレッドシートを土台に組み立てます。過去のデータもそのまま使えるので、移行の負担がほとんどありません。</span>
+      </li>
+      <li>
+        <span class="menu-name">納品して終わりにしません</span>
+        <span class="menu-desc">使いはじめると必ず「ここも」が出てきます。改修や追加のご相談は納品後も承ります。</span>
+      </li>
+      <li>
+        <span class="menu-name">データはお客様のアカウント内に</span>
+        <span class="menu-desc">仕組みはすべてお客様のアカウントの中に構築します。データが外部のサービスに預けられたままになることはありません。</span>
+      </li>
+      <li>
+        <span class="menu-name">費用はヒアリング後にご提示</span>
+        <span class="menu-desc">業務の内容と作る範囲で必要な工数が変わるため、定価はご用意していません。現場を拝見したうえで、範囲と金額をお出しします。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="closing">
+      <h2>まずは、現場の作業を見せてください。</h2>
+      <p>資料のご用意は必要ありません。ふだんの操作を拝見できれば、その場で改善できる箇所をお伝えします。ヒアリングとお見積りのご提示までは無料で承ります。</p>
+      <a class="biz-link" href="/#contact">お問い合わせ →</a>
+    </div>
+    <p class="backlink"><a href="/">← ミモザパートナーズ合同会社</a></p>
+  </div>
+</section>
+
+<footer>© 2026 ミモザパートナーズ合同会社</footer>
+
+</body>
+</html>
