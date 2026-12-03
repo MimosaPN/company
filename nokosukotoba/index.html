@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>のこす言葉 ｜ その人の言葉を、一冊の本に</title>
+<meta name="description" content="プロのライターが取材し、書籍編集者が一冊の本に仕上げます。ご家族のための冊子と、お別れの日に配る会葬用リーフレットを同じ原稿からおつくりします。ミモザパートナーズ合同会社。">
+<style>
+  /* ===== mimosa-partners.com と同一のデザイントークン ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --paper:#FBF7EE; --ink:#2A2723; --mimosa:#E3B23C; --leaf:#7C8466; --muted:#8A8270;
+    --line:#E7DFC9;
+  }
+  body{
+    font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 1.5rem; }
+
+  /* ヒーロー */
+  .hero{ padding:6rem 0 4rem; text-align:center; }
+  .hero .brand-mark{
+    display:inline-block; width:10px; height:10px; border-radius:50%;
+    background:var(--mimosa); margin-bottom:1.5rem;
+    box-shadow:16px 0 0 var(--mimosa), 8px -8px 0 var(--mimosa), -8px -8px 0 var(--mimosa), -16px 0 0 var(--mimosa);
+  }
+  .hero h1{
+    font-family:'Noto Serif JP',serif; font-weight:600;
+    font-size:clamp(27px,5.6vw,38px); letter-spacing:.05em; line-height:1.5;
+    margin-top:2rem; margin-bottom:1.25rem;
+  }
+  .hero .lead{ font-size:15px; color:var(--muted); letter-spacing:.02em; }
+  .hero .company{ font-size:13px; color:var(--muted); margin-top:2.5rem; letter-spacing:.08em; }
+
+  /* セクション共通 */
+  section{ padding:3.5rem 0; }
+  .eyebrow{
+    font-family:'Noto Serif JP',serif; font-size:12px; letter-spacing:.18em;
+    color:var(--mimosa); text-transform:uppercase; margin-bottom:.75rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--mimosa); }
+  h2.sec-title{
+    font-family:'Noto Serif JP',serif; font-weight:500; font-size:24px;
+    letter-spacing:.03em; margin-bottom:1.5rem; line-height:1.6;
+  }
+  .prose p{ font-size:15px; margin-bottom:1rem; color:#3a3631; }
+  .prose p:last-child{ margin-bottom:0; }
+  .divider{ height:1px; background:var(--line); border:none; }
+  .intro{ font-size:14.5px; color:#3a3631; margin-bottom:1.5rem; }
+  .note{ font-size:12.5px; color:var(--muted); margin-top:1.25rem; }
+
+  /* 共通リスト（トップページの .menu と同じ） */
+  .menu{ list-style:none; margin:0 0 1.25rem; padding:0; }
+  .menu li{ padding:1rem 0; border-top:1px solid var(--line); }
+  .menu li:first-child{ border-top:none; }
+  .menu-name{
+    display:block; font-family:'Noto Serif JP',serif; font-size:15.5px;
+    font-weight:600; margin-bottom:.25rem; letter-spacing:.02em;
+  }
+  .menu-desc{ display:block; font-size:13.5px; color:#3a3631; }
+  .biz-link{
+    display:inline-block; font-size:13px; color:var(--ink);
+    border-bottom:1.5px solid var(--mimosa); padding-bottom:2px; text-decoration:none;
+    transition:opacity .15s;
+  }
+  .biz-link:hover{ opacity:.6; }
+  .biz-links{ display:flex; flex-wrap:wrap; gap:1.5rem; }
+
+  footer{ text-align:center; padding:3rem 0 4rem; font-size:12px; color:var(--muted); letter-spacing:.06em; }
+
+  /* ===== このページで足した分 ===== */
+  .pull{
+    font-family:'Noto Serif JP',serif; font-size:clamp(18px,3.4vw,22px);
+    line-height:1.95; letter-spacing:.04em; text-align:center; color:var(--ink);
+    padding:1rem 0 .5rem;
+  }
+
+  /* お届けするもの */
+  .deliver{ padding:1.5rem 0; border-top:1px solid var(--line); }
+  .deliver:first-of-type{ border-top:none; }
+  .deliver-name{
+    font-family:'Noto Serif JP',serif; font-size:17px; font-weight:600;
+    letter-spacing:.03em; margin-bottom:.2rem;
+  }
+  .deliver-spec{ font-size:12.5px; color:var(--leaf); letter-spacing:.05em; margin-bottom:.6rem; }
+  .deliver-desc{ font-size:13.5px; color:#3a3631; }
+
+  /* プラン */
+  .plan{ padding:2.25rem 0; border-top:1px solid var(--line); }
+  .plan:first-of-type{ border-top:none; }
+  .plan-name{
+    font-family:'Noto Serif JP',serif; font-size:19px; font-weight:600;
+    letter-spacing:.03em; margin-bottom:.2rem;
+  }
+  .plan-tag{ font-size:12px; color:var(--leaf); letter-spacing:.06em; margin-bottom:.9rem; }
+  .plan-price{
+    font-family:'Noto Serif JP',serif; font-size:27px; letter-spacing:.04em;
+    margin-bottom:.9rem; line-height:1.3;
+  }
+  .plan-price small{ font-size:13px; color:var(--muted); letter-spacing:.04em; margin-left:.4em; }
+  .plan-desc{ font-size:14px; color:#3a3631; margin-bottom:.9rem; }
+  .plan-spec{ list-style:none; margin:0; padding:0; font-size:13px; color:var(--muted); }
+  .plan-spec li{ padding:.15rem 0; }
+  .plan-spec li::before{ content:'・'; color:var(--mimosa); }
+
+  /* オプション */
+  .opt{ width:100%; border-collapse:collapse; font-size:14px; }
+  .opt th, .opt td{ text-align:left; padding:.85rem 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  .opt th{ font-weight:500; color:#3a3631; }
+  .opt td{ color:var(--ink); white-space:nowrap; text-align:right; font-family:'Noto Serif JP',serif; }
+
+  /* 進め方 */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:step; }
+  .steps li{
+    position:relative; padding:1.1rem 0 1.1rem 3rem; border-top:1px solid var(--line);
+    counter-increment:step;
+  }
+  .steps li:first-child{ border-top:none; }
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute; left:0; top:1.3rem;
+    font-family:'Noto Serif JP',serif; font-size:14px; color:var(--mimosa); letter-spacing:.06em;
+  }
+  .step-name{
+    display:block; font-family:'Noto Serif JP',serif; font-size:15.5px;
+    font-weight:600; margin-bottom:.2rem; letter-spacing:.02em;
+  }
+  .step-desc{ display:block; font-size:13.5px; color:#3a3631; }
+
+  /* 結び */
+  .closing{ background:#F5EFDF; border-radius:16px; padding:2.5rem 2rem; text-align:center; }
+  .closing h2{
+    font-family:'Noto Serif JP',serif; font-weight:500; font-size:22px;
+    letter-spacing:.03em; margin-bottom:1rem; line-height:1.7;
+  }
+  .closing p{ font-size:14.5px; color:#3a3631; margin-bottom:1.5rem; }
+  .tel{
+    font-family:'Noto Serif JP',serif; font-size:26px; letter-spacing:.06em;
+    color:var(--ink); text-decoration:none; display:inline-block; margin-bottom:.25rem;
+  }
+  .tel-note{ font-size:12px; color:var(--muted); margin-bottom:1.5rem; }
+
+  .backlink{ padding:1.75rem 0 0; font-size:12px; letter-spacing:.06em; text-align:center; }
+  .backlink a{ color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .backlink a:hover{ color:var(--ink); }
+
+  @media (max-width:480px){
+    .hero{ padding:4.5rem 0 3rem; }
+    .closing{ padding:2rem 1.25rem; }
+    .plan-price{ font-size:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="brand-mark"></span>
+    <h1>その人の言葉を、<br>一冊の本に。</h1>
+    <p class="lead">プロのライターが取材し、書籍編集者が本に仕上げます。<br>ご家族のための冊子と、お別れの日に配る一冊を。</p>
+    <p class="company">のこす言葉　／　ミモザパートナーズ合同会社</p>
+  </div>
+</header>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="pull">写真を並べたアルバムではなく、<br>言葉の本をつくります。</p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2 class="sec-title">その人の言葉は、その人にしか書けません。</h2>
+    <div class="prose">
+      <p>自分史というと、写真を集めたアルバムを思い浮かべる方が多いかもしれません。のこす言葉がつくるのは、本です。歩いてきた時間を、ご本人の言葉で語っていただき、それを一冊に綴じます。</p>
+      <p>取材はプロのライターがうかがい、原稿は書籍編集者が本の形に仕上げます。長く本をつくってきた人間が担当しますので、話したことがそのまま並ぶのではなく、読んで面白い一冊になります。</p>
+      <p>できあがった原稿からは、お別れの日に参列された方へお配りする一冊も同時におつくりします。決まった文面の会葬礼状ではなく、ご本人が生前に書いた言葉を、お持ち帰りいただく形です。</p>
+      <p>終活という言葉には、どうしても閉じていく響きがあります。けれど自分の人生を振り返って言葉にする時間は、本来とても前向きなものです。終活をしながらも希望を持っていただけるように、というのが、この事業をはじめた理由です。</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Delivery</p>
+    <h2 class="sec-title">お届けするもの</h2>
+    <p class="intro">どちらのプランでも、この2点をおつくりします。同じ原稿から、ご家族が長く手元に置く本と、お別れの日にお配りする一冊をご用意します。</p>
+
+    <div class="deliver">
+      <p class="deliver-name">ご家族のための冊子</p>
+      <p class="deliver-spec">A5判・32ページ・くるみ製本・5冊</p>
+      <p class="deliver-desc">本のかたちに綴じた一冊です。ご家族の人数分として5冊をお渡しします。お写真もお入れいただけます。</p>
+    </div>
+
+    <div class="deliver">
+      <p class="deliver-name">お別れの日のリーフレット</p>
+      <p class="deliver-spec">8面・50部</p>
+      <p class="deliver-desc">冊子から抜粋してつくる、会葬用の一冊です。会葬礼状に代えて、参列された方にお持ち帰りいただきます。</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Plans</p>
+    <h2 class="sec-title">プラン</h2>
+    <p class="intro">ご本人に書いていただくか、ライターがうかがってお話を引き出すか。その違いだけです。お届けするものはどちらも同じです。</p>
+
+    <div class="plan">
+      <p class="plan-name">作品プラン</p>
+      <p class="plan-tag">ご本人に書いていただく</p>
+      <p class="plan-price">248,000円</p>
+      <p class="plan-desc">お送りするアンケートにご記入いただき、その内容をもとに編集者が一冊に仕上げます。ご自分のペースで、少しずつ書き進めていただけます。書くことがお好きな方に向いています。</p>
+      <ul class="plan-spec">
+        <li>ご家族のための冊子 5冊 ＋ 会葬用リーフレット 50部</li>
+        <li>ご契約時に手付金 124,000円、残金はお渡し前に頂戴します</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <p class="plan-name">伴走プラン</p>
+      <p class="plan-tag">ライターが取材にうかがう</p>
+      <p class="plan-price">448,000円</p>
+      <p class="plan-desc">プロのライターが直接お会いして、2時間ほどお話をうかがいます。書くことが負担な方、話したほうが言葉の出てくる方に向いています。ご自分では思い出せなかった話が出てくるのも、取材のよさです。</p>
+      <ul class="plan-spec">
+        <li>ご家族のための冊子 5冊 ＋ 会葬用リーフレット 50部</li>
+        <li>取材はご自宅・施設へうかがいます</li>
+        <li>ご契約時に手付金 224,000円、残金はお渡し前に頂戴します</li>
+      </ul>
+    </div>
+
+    <p class="note">南埼玉および東京23区内への出張費は、料金に含まれます。それ以外の地域は実費を申し受けます。</p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Options</p>
+    <h2 class="sec-title">オプション</h2>
+    <table class="opt">
+      <tr><th>冊子の増刷（1冊あたり）</th><td>3,000円</td></tr>
+      <tr><th>人生年表を会葬用に添える</th><td>＋38,000円</td></tr>
+      <tr><th>箔押しのデザイン（金・銀）</th><td>＋30,000円</td></tr>
+      <tr><th>フルカスタムデザイン</th><td>＋130,000円</td></tr>
+    </table>
+    <p class="note">冊子は標準のテンプレートでおつくりします。色の変更は無料で承ります。</p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="sec-title">お申し込みからお渡しまで</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-name">お問い合わせ</span>
+        <span class="step-desc">お電話かメールでご連絡ください。どんなものができるのか、まずはお話をうかがいます。ご相談は無料です。</span>
+      </li>
+      <li>
+        <span class="step-name">プランを決める</span>
+        <span class="step-desc">ご本人に書いていただくか、取材にうかがうかを決め、ご契約と手付金のお手続きをします。</span>
+      </li>
+      <li>
+        <span class="step-name">お話をうかがう</span>
+        <span class="step-desc">伴走プランはライターが2時間ほど取材します。作品プランはアンケートをお送りしますので、ご自分のペースでご記入ください。</span>
+      </li>
+      <li>
+        <span class="step-name">原稿のご確認</span>
+        <span class="step-desc">仕上がりをご覧いただき、直したいところをうかがいます。修正は1回まで承ります。</span>
+      </li>
+      <li>
+        <span class="step-name">印刷・お渡し</span>
+        <span class="step-desc">残金を頂戴したうえで印刷に入ります。お申し込みからお渡しまで、全体でおよそ3か月をいただきます。</span>
+      </li>
+    </ol>
+    <p class="note">お急ぎのご事情がある場合は、先に会葬用リーフレットだけを約6週間でお届けし、ご家族のための冊子をあとからお渡しする進め方もできます。ご相談ください。</p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Notes</p>
+    <h2 class="sec-title">お伝えしていること</h2>
+    <ul class="menu">
+      <li>
+        <span class="menu-name">書けるところからで構いません</span>
+        <span class="menu-desc">最初から順番にまとめる必要はありません。思い出した話から、ひとつずつ形にしていきます。</span>
+      </li>
+      <li>
+        <span class="menu-name">お写真をお預かりします</span>
+        <span class="menu-desc">お預かりした写真やデータは、納品の1年後にこちらで削除し、原本はお返しします。</span>
+      </li>
+      <li>
+        <span class="menu-name">お支払いについて</span>
+        <span class="menu-desc">ご契約時に半額を手付金として、残りを印刷に入る前に頂戴しています。銀行振込・現金のほか、ご家族や遠方の方からのお支払いにも対応しています。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="closing">
+      <h2>まずは、お話を聞かせてください。</h2>
+      <p>どんなものができるのか、何を話せばいいのか。決まっていなくて構いません。<br>ご相談とお見積りは無料で承ります。</p>
+      <a class="tel" href="tel:05017855528">050-1785-5528</a>
+      <p class="tel-note">のこす言葉 受付</p>
+      <div class="biz-links" style="justify-content:center">
+        <a class="biz-link" href="/#contact">メールでのお問い合わせ →</a>
+      </div>
+    </div>
+    <p class="backlink"><a href="/">← ミモザパートナーズ合同会社</a></p>
+  </div>
+</section>
+
+<footer>© 2026 ミモザパートナーズ合同会社</footer>
+
+</body>
+</html>
