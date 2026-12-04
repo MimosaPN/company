@@ -149,6 +149,49 @@
   .backlink a{ color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
   .backlink a:hover{ color:var(--ink); }
 
+
+  /* ===== メリハリ用（2026-12 追加） ===== */
+  :root{ --white:#FFFFFF; --tint:#F5EFDF; --deep:#2A2723; }
+  .bg-white{ background:var(--white); }
+  .bg-tint{ background:var(--tint); }
+  .bg-deep{ background:var(--deep); color:var(--paper); }
+  .bg-deep .pull{ color:var(--paper); font-size:clamp(20px,3.8vw,26px); padding:1.5rem 0; }
+  section.band{ padding:4.5rem 0; }
+
+  /* ヒーロー：本のイラストとボタン */
+  .hero-art{ margin:2.5rem auto 0; width:min(320px,80%); }
+  .hero-art svg{ display:block; width:100%; height:auto; }
+  .cta-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:.9rem; margin-top:2.25rem; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    min-height:52px; padding:.8rem 1.75rem; border-radius:999px;
+    font-size:15px; font-weight:500; letter-spacing:.04em; text-decoration:none;
+    transition:transform .15s, opacity .15s;
+  }
+  .btn:hover{ transform:translateY(-1px); opacity:.9; }
+  .btn-primary{ background:var(--mimosa); color:var(--ink); }
+  .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
+
+  /* 数字を大きく */
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0 2rem; }
+  .stat{ background:var(--paper); border-radius:14px; padding:1.25rem .75rem; text-align:center; }
+  .stat-num{ font-family:'Noto Serif JP',serif; font-size:clamp(30px,6vw,42px); font-weight:600; line-height:1.2; color:var(--ink); }
+  .stat-num small{ font-size:.42em; font-weight:500; margin-left:.15em; }
+  .stat-label{ font-size:12.5px; white-space:nowrap; color:var(--muted); letter-spacing:.04em; margin-top:.35rem; }
+
+  /* プランを横並びのカードに */
+  .plans{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:.5rem; }
+  .plans .plan{ background:var(--white); border:none; border-radius:18px; padding:2rem 1.6rem; box-shadow:0 2px 14px rgba(42,39,35,.06); display:flex; flex-direction:column; }
+  .plans .plan-tag{ display:inline-block; align-self:flex-start; background:var(--tint); color:var(--ink); border-radius:999px; padding:.2rem .85rem; font-size:12px; margin-bottom:1rem; }
+  .plans .plan-price{ font-size:34px; font-weight:600; margin-bottom:1rem; }
+  .plans .plan-price small{ font-size:13px; font-weight:400; }
+
+  @media (max-width:640px){
+    .plans{ grid-template-columns:1fr; }
+    .stats{ gap:.6rem; }
+    section.band{ padding:3.5rem 0; }
+  }
+
   @media (max-width:480px){
     .hero{ padding:4.5rem 0 3rem; }
     .closing{ padding:2rem 1.25rem; }
@@ -163,21 +206,44 @@
     <span class="brand-mark"></span>
     <h1>その人の言葉を、<br>１冊の本に。</h1>
     <p class="lead">プロのライターが取材し、書籍編集者が本に仕上げます。<br>ご家族のための１冊と、お別れの日に配る冊子を。</p>
+    <!-- 本の写真ができたら、この div の中を <img src="..." alt="ご家族のための本とリーフレット"> に差し替える -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="160" cy="186" rx="130" ry="8" fill="#E7DFC9"/>
+        <rect x="40" y="150" width="170" height="30" rx="3" fill="#7C8466"/>
+        <rect x="46" y="124" width="166" height="28" rx="3" fill="#E3B23C"/>
+        <rect x="36" y="98" width="172" height="28" rx="3" fill="#F5EFDF" stroke="#E7DFC9"/>
+        <rect x="44" y="72" width="168" height="28" rx="3" fill="#E3B23C"/>
+        <rect x="38" y="46" width="172" height="28" rx="3" fill="#7C8466"/>
+        <rect x="58" y="57" width="60" height="5" rx="2.5" fill="#FBF7EE" opacity=".8"/>
+        <rect x="64" y="83" width="60" height="5" rx="2.5" fill="#2A2723" opacity=".35"/>
+        <rect x="56" y="109" width="60" height="5" rx="2.5" fill="#8A8270" opacity=".5"/>
+        <rect x="66" y="135" width="60" height="5" rx="2.5" fill="#2A2723" opacity=".35"/>
+        <rect x="60" y="161" width="60" height="5" rx="2.5" fill="#FBF7EE" opacity=".8"/>
+        <g transform="rotate(8 262 120)">
+          <rect x="228" y="60" width="66" height="116" rx="4" fill="#FFFFFF" stroke="#E7DFC9"/>
+          <circle cx="261" cy="88" r="4" fill="#E3B23C"/><circle cx="252" cy="92" r="3" fill="#E3B23C"/><circle cx="270" cy="92" r="3" fill="#E3B23C"/>
+          <rect x="240" y="108" width="42" height="3" rx="1.5" fill="#E7DFC9"/>
+          <rect x="240" y="118" width="42" height="3" rx="1.5" fill="#E7DFC9"/>
+          <rect x="240" y="128" width="30" height="3" rx="1.5" fill="#E7DFC9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+      <a class="btn btn-ghost" href="tel:05017855528">電話　050-1785-5528</a>
+    </div>
     <p class="company">のこす言葉　／　ミモザパートナーズ合同会社</p>
   </div>
 </header>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band bg-deep">
   <div class="wrap">
     <p class="pull">写真を並べたアルバムではなく、<br>言葉の本をつくります。</p>
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">About</p>
     <h2 class="sec-title">その人の言葉は、その人にしか書けません。</h2>
@@ -190,13 +256,17 @@
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band bg-white">
   <div class="wrap">
     <p class="eyebrow">Delivery</p>
     <h2 class="sec-title">お届けするもの</h2>
     <p class="intro">どちらのプランでも、この２点をおつくりします。同じ原稿から、ご家族が長く手元に置く本と、お別れの日にお配りするリーフレットをご用意します。</p>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">32<small>ページ</small></div><div class="stat-label">くるみ製本</div></div>
+      <div class="stat"><div class="stat-num">5<small>冊</small></div><div class="stat-label">家族の人数分</div></div>
+      <div class="stat"><div class="stat-num">50<small>部</small></div><div class="stat-label">会葬用</div></div>
+    </div>
 
     <div class="deliver">
       <p class="deliver-name">ご家族のための本</p>
@@ -212,18 +282,17 @@
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band bg-tint">
   <div class="wrap">
     <p class="eyebrow">Plans</p>
     <h2 class="sec-title">プラン</h2>
     <p class="intro">ご本人に書いていただくか、ライターがうかがってお話を引き出すか。その違いだけです。お届けするものはどちらも同じです。</p>
 
+    <div class="plans">
     <div class="plan">
-      <p class="plan-name">作品プラン</p>
       <p class="plan-tag">ご本人に書いていただく</p>
-      <p class="plan-price">248,000円</p>
+      <p class="plan-name">作品プラン</p>
+      <p class="plan-price">248,000円<small>税抜</small></p>
       <p class="plan-desc">お送りするアンケートにご記入いただき、その内容をもとに編集者が１冊に仕上げます。ご自分のペースで、少しずつ書き進めていただけます。書くことがお好きな方に向いています。</p>
       <ul class="plan-spec">
         <li>ご家族のための本 ５冊 ＋ 会葬用リーフレット 50部</li>
@@ -232,23 +301,22 @@
     </div>
 
     <div class="plan">
-      <p class="plan-name">伴走プラン</p>
       <p class="plan-tag">ライターが取材にうかがう</p>
-      <p class="plan-price">448,000円</p>
+      <p class="plan-name">伴走プラン</p>
+      <p class="plan-price">448,000円<small>税抜</small></p>
       <p class="plan-desc">プロのライターが直接お会いして、２時間ほどお話をうかがいます。書くことが負担な方、話したほうが言葉の出てくる方に向いています。ご自分では思い出せなかった話が出てくるのも、取材のよさです。</p>
       <ul class="plan-spec">
         <li>ご家族のための本 ５冊 ＋ 会葬用リーフレット 50部</li>
         <li>取材はご自宅・施設へうかがいます</li>
       </ul>
     </div>
+    </div>
 
     <p class="note">価格は、税抜き価格です。<br>南埼玉および東京23区内への出張費は、料金に含まれます。それ以外の地域は実費を申し受けます。</p>
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">Options</p>
     <h2 class="sec-title">オプション</h2>
@@ -262,9 +330,7 @@
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band bg-white">
   <div class="wrap">
     <p class="eyebrow">Process</p>
     <h2 class="sec-title">お申し込みからお渡しまで</h2>
@@ -294,9 +360,7 @@
   </div>
 </section>
 
-<div class="wrap"><hr class="divider"></div>
-
-<section>
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">Notes</p>
     <h2 class="sec-title">お伝えしていること</h2>
@@ -317,7 +381,7 @@
   </div>
 </section>
 
-<section>
+<section class="band bg-white">
   <div class="wrap">
     <div class="closing">
       <h2>まずは、お話を聞かせてください。</h2>
