@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>節目の自分史 ｜ のこす言葉</title>
+<meta name="description" content="誕生日や人生の節目に、ここ数年の自分を１冊の本に。45の質問に答えるだけで、書籍編集者がA5判・くるみ製本の本に仕上げます。最後の章は、これからを書く「未来史」。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --paper:#FBF7EE; --ink:#2A2723; --mimosa:#E3B23C; --leaf:#7C8466; --muted:#8A8270;
+    --line:#E7DFC9; --tint:#F5EFDF; --white:#FFFFFF; --deep:#2A2723; --gold:#B8892A;
+  }
+  body{ font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--paper); color:var(--ink); line-height:1.9; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 1.5rem; }
+  .serif{ font-family:'Noto Serif JP',serif; }
+  section{ padding:4.5rem 0; }
+  .bg-white{ background:var(--white); } .bg-tint{ background:var(--tint); }
+  .bg-deep{ background:var(--deep); color:var(--paper); }
+  .eyebrow{ font-family:'Noto Serif JP',serif; font-size:12px; letter-spacing:.18em; color:var(--mimosa); text-transform:uppercase; margin-bottom:.75rem; display:flex; align-items:center; gap:8px; }
+  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--mimosa); }
+  h2{ font-family:'Noto Serif JP',serif; font-weight:500; font-size:clamp(22px,4vw,26px); letter-spacing:.03em; line-height:1.6; margin-bottom:1.5rem; }
+  p{ font-size:15px; color:#3a3631; }
+  .bg-deep p{ color:#E9E2D2; }
+  .note{ font-size:12.5px; color:var(--muted); margin-top:1.25rem; }
+
+  /* ボタン */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:.8rem 1.75rem; border-radius:999px; font-size:15px; font-weight:500; letter-spacing:.04em; text-decoration:none; transition:transform .15s, opacity .15s; }
+  .btn:hover{ transform:translateY(-1px); opacity:.9; }
+  .btn-primary{ background:var(--mimosa); color:var(--ink); }
+  .btn-ghost{ border:1.5px solid var(--ink); color:var(--ink); }
+  .cta-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:.9rem; margin-top:2.25rem; }
+
+  /* ヒーロー */
+  .hero{ padding:5.5rem 0 4rem; text-align:center; }
+  .hero .series{ font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.3em; color:var(--gold); margin-bottom:1.25rem; }
+  .hero h1{ font-family:'Noto Serif JP',serif; font-weight:600; font-size:clamp(28px,6vw,42px); letter-spacing:.05em; line-height:1.5; margin-bottom:1.25rem; }
+  .hero .lead{ font-size:15px; color:var(--muted); }
+  .shelf{ margin:2.75rem auto 0; width:min(340px,86%); }
+  .shelf svg{ display:block; width:100%; height:auto; }
+  .brand{ font-size:13px; color:var(--muted); margin-top:2rem; letter-spacing:.08em; }
+
+  /* 3つの特長 */
+  .points{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .point{ background:var(--paper); border-radius:18px; padding:1.75rem 1.25rem; text-align:center; }
+  .point .num{ display:inline-flex; width:44px; height:44px; border-radius:50%; background:var(--mimosa); align-items:center; justify-content:center; font-family:'Noto Serif JP',serif; font-weight:600; margin-bottom:.9rem; }
+  .point h3{ font-family:'Noto Serif JP',serif; font-size:17px; font-weight:600; margin-bottom:.5rem; line-height:1.6; }
+  .point p{ font-size:13.5px; }
+
+  /* 届くもの */
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; margin:1.5rem 0 1rem; }
+  .stat{ background:var(--white); border-radius:14px; padding:1.1rem .5rem; text-align:center; }
+  .stat-num{ font-family:'Noto Serif JP',serif; font-size:clamp(24px,5vw,34px); font-weight:600; line-height:1.2; }
+  .stat-num small{ font-size:.45em; font-weight:500; margin-left:.1em; }
+  .stat-label{ font-size:12px; color:var(--muted); margin-top:.3rem; white-space:nowrap; }
+
+  /* 章立て */
+  .chapters{ list-style:none; counter-reset:ch; }
+  .chapters li{ counter-increment:ch; display:flex; gap:1rem; padding:1rem 0; border-top:1px solid var(--line); align-items:baseline; }
+  .chapters li:first-child{ border-top:none; }
+  .chapters li::before{ content:counter(ch,decimal-leading-zero); font-family:'Noto Serif JP',serif; color:var(--mimosa); font-size:14px; min-width:2rem; }
+  .chapters .ch-name{ font-family:'Noto Serif JP',serif; font-size:16px; font-weight:600; display:block; }
+  .chapters .ch-q{ font-size:13px; color:var(--muted); display:block; }
+  .chapters li.mirai .ch-name{ color:var(--gold); }
+
+  /* 未来史 */
+  .mirai{ text-align:center; }
+  .mirai h2{ color:var(--paper); font-size:clamp(26px,5vw,32px); }
+  .mirai .qs{ display:grid; gap:.75rem; max-width:520px; margin:2rem auto 0; text-align:left; }
+  .mirai .q{ background:rgba(251,247,238,.08); border-radius:12px; padding:.9rem 1.2rem; font-family:'Noto Serif JP',serif; font-size:15px; color:var(--paper); }
+
+  /* こんなときに */
+  .moments{ display:flex; flex-wrap:wrap; gap:.6rem; }
+  .moment{ background:var(--white); border-radius:999px; padding:.5rem 1.1rem; font-size:14px; border:1px solid var(--line); }
+
+  /* 料金 */
+  .price-card{ background:var(--white); border-radius:20px; padding:2.5rem 1.75rem; text-align:center; box-shadow:0 2px 14px rgba(42,39,35,.06); }
+  .price-card .name{ font-family:'Noto Serif JP',serif; font-size:18px; font-weight:600; }
+  .price-card .price{ font-family:'Noto Serif JP',serif; font-size:clamp(40px,8vw,52px); font-weight:600; line-height:1.3; margin:.5rem 0; }
+  .price-card .price small{ font-size:15px; font-weight:400; margin-left:.3em; }
+  .price-card ul{ list-style:none; display:inline-block; text-align:left; margin-top:1rem; }
+  .price-card li{ font-size:14px; padding:.2rem 0; }
+  .price-card li::before{ content:'・'; color:var(--mimosa); }
+
+  .tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin:1.25rem 0 .25rem; }
+  .tier{ background:var(--paper); border-radius:14px; padding:1rem .5rem; display:flex; flex-direction:column; align-items:center; }
+  .tier-n{ font-size:13px; color:var(--muted); }
+  .tier-p{ white-space:nowrap; font-family:'Noto Serif JP',serif; font-size:clamp(19px,5vw,30px); font-weight:600; line-height:1.3; }
+  .tier-p small{ font-size:13px; font-weight:400; margin-left:.15em; }
+  .tax{ font-size:12px; color:var(--muted); }
+  /* 流れ */
+  .steps{ list-style:none; counter-reset:st; }
+  .steps li{ position:relative; padding:1.1rem 0 1.1rem 3.25rem; border-top:1px solid var(--line); counter-increment:st; }
+  .steps li:first-child{ border-top:none; }
+  .steps li::before{ content:counter(st); position:absolute; left:0; top:1.1rem; width:34px; height:34px; border-radius:50%; background:var(--mimosa); display:flex; align-items:center; justify-content:center; font-family:'Noto Serif JP',serif; font-weight:600; }
+  .step-name{ display:block; font-family:'Noto Serif JP',serif; font-size:16px; font-weight:600; }
+  .step-desc{ display:block; font-size:13.5px; color:#3a3631; }
+
+  /* よくある質問 */
+  .faq details{ border-top:1px solid var(--line); padding:1rem 0; }
+  .faq details:last-child{ border-bottom:1px solid var(--line); }
+  .faq summary{ cursor:pointer; font-family:'Noto Serif JP',serif; font-size:15.5px; font-weight:600; list-style:none; }
+  .faq summary::before{ content:'Q. '; color:var(--mimosa); }
+  .faq details p{ margin-top:.6rem; font-size:14px; }
+
+  /* 結び */
+  .closing{ background:var(--tint); border-radius:16px; padding:2.5rem 2rem; text-align:center; }
+  .closing h2{ margin-bottom:1rem; }
+  .tel{ font-family:'Noto Serif JP',serif; font-size:28px; letter-spacing:.06em; color:var(--ink); text-decoration:none; display:inline-block; margin-top:1.25rem; }
+  .tel-note{ font-size:12px; color:var(--muted); }
+  .backlink{ padding:1.75rem 0 0; font-size:12px; text-align:center; }
+  .backlink a{ color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); }
+  footer{ text-align:center; padding:3rem 0 4rem; font-size:12px; color:var(--muted); }
+
+  @media (max-width:640px){
+    section{ padding:3.5rem 0; }
+    .points{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="series">節目の自分史</p>
+    <h1>今の自分の言葉を、<br>未来の自分へ。</h1>
+    <p class="lead">誕生日や人生の節目に、ここ数年の自分を１冊の本に。<br>45の質問に答えるだけで、書籍編集者が本に仕上げます。</p>
+    <!-- 本の写真ができたら、この div の中を <img> に差し替える -->
+    <div class="shelf" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="48" y="30" width="48" height="170" rx="4" fill="#7C8466"/>
+        <rect x="106" y="20" width="48" height="180" rx="4" fill="#E3B23C"/>
+        <rect x="164" y="34" width="48" height="166" rx="4" fill="#8A8270"/>
+        <rect x="222" y="24" width="48" height="176" rx="4" fill="#B8892A"/>
+        <g font-family="Noto Serif JP, serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle" writing-mode="tb">
+          <text x="72" y="82">35歳のわたし</text>
+          <text x="130" y="82">40歳のわたし</text>
+          <text x="188" y="86">45歳のわたし</text>
+          <text x="246" y="76">50歳のわたし</text>
+        </g>
+        <rect x="290" y="150" width="28" height="50" rx="3" fill="#FBF7EE" stroke="#E7DFC9" transform="rotate(-12 304 175)"/>
+        <rect x="24" y="200" width="292" height="10" rx="2" fill="#5A5348"/>
+      </svg>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/#contact">申し込む・相談する</a>
+      <a class="btn btn-ghost" href="tel:05017855528">電話　050-1785-5528</a>
+    </div>
+    <p class="brand">のこす言葉　／　ミモザパートナーズ合同会社</p>
+  </div>
+</header>
+
+<section class="bg-white">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>節目ごとに、自分の言葉をのこしておく。</h2>
+    <p>あの頃、何を考えていたのか。何がうれしくて、何に悩んでいたのか。数年たつと、案外思い出せなくなるものです。</p>
+    <p style="margin-top:1rem">「節目の自分史」は、誕生日や人生の区切りに、ここ数年の自分を１冊の本にのこすサービスです。お送りする質問に答えていただくだけで、書籍編集者が読みやすい本の形に仕上げます。</p>
+    <div class="points" style="margin-top:2.5rem">
+      <div class="point"><span class="num">1</span><h3>質問に<br>答えるだけ</h3><p>45の質問にご自分の言葉で。書けるところからで大丈夫です。</p></div>
+      <div class="point"><span class="num">2</span><h3>編集者が<br>本に仕上げる</h3><p>本づくりを続けてきた編集者が、１冊の本の形に整えます。</p></div>
+      <div class="point"><span class="num">3</span><h3>未来史で<br>答え合わせ</h3><p>最後の章は、これからのこと。次の本で読み返せます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap">
+    <p class="eyebrow">Book</p>
+    <h2>届くもの</h2>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">A5<small>判</small></div><div class="stat-label">手に取りやすい</div></div>
+      <div class="stat"><div class="stat-num">32<small>ページ</small></div><div class="stat-label">読みごたえ</div></div>
+      <div class="stat"><div class="stat-num">くるみ</div><div class="stat-label">背表紙つき製本</div></div>
+      <div class="stat"><div class="stat-num">1〜5<small>冊</small></div><div class="stat-label">冊数を選べます</div></div>
+    </div>
+    <p>背表紙があるので、本棚に並べるとタイトルが見えます。節目ごとに作ると、あなたの本が一冊ずつ増えていきます。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Contents</p>
+    <h2>本の中身</h2>
+    <ul class="chapters">
+      <li><span><span class="ch-name">ここ数年の出来事</span><span class="ch-q">うれしかったこと、始めたこと、手放したもの</span></span></li>
+      <li><span><span class="ch-name">人とのつながり</span><span class="ch-q">出会った人、お世話になった人、うれしかった言葉</span></span></li>
+      <li><span><span class="ch-name">仕事・暮らし</span><span class="ch-q">毎日の過ごし方、できるようになったこと</span></span></li>
+      <li><span><span class="ch-name">今の自分</span><span class="ch-q">夢中になっていること、大切にしていること</span></span></li>
+      <li><span><span class="ch-name">数年前の自分と</span><span class="ch-q">数年前の自分に、ひと言かけるとしたら</span></span></li>
+      <li class="mirai"><span><span class="ch-name">未来史</span><span class="ch-q">これからやりたいこと、未来の自分への手紙</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bg-deep">
+  <div class="wrap mirai">
+    <p class="eyebrow" style="justify-content:center">Future</p>
+    <h2>最後の章は「未来史」。</h2>
+    <p>過去をふり返るだけでなく、これからのことも書きのこします。<br>次の本をつくるとき、読み返して答え合わせができます。</p>
+    <div class="qs">
+      <div class="q">5年後のあなたは、どこで、誰と、何をしていたいですか？</div>
+      <div class="q">これから、やってみたいことは？</div>
+      <div class="q">未来の自分へ、手紙を書いてください。</div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="wrap">
+    <p class="eyebrow">Moments</p>
+    <h2>こんな節目に</h2>
+    <div class="moments">
+      <span class="moment">誕生日</span><span class="moment">35歳・50歳などの区切り</span><span class="moment">転職・独立</span><span class="moment">退職</span><span class="moment">結婚・出産</span><span class="moment">子どもの独立</span><span class="moment">引っ越し</span><span class="moment">新しい年のはじまりに</span>
+    </div>
+    <p class="note">間があいても大丈夫です。前の本がなくても、いつからでも始められます。</p>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap">
+    <p class="eyebrow">Price</p>
+    <h2>料金</h2>
+    <div class="price-card">
+      <p class="name">節目の自分史</p>
+      <div class="tiers">
+        <div class="tier"><span class="tier-n">1冊</span><span class="tier-p">19,800<small>円</small></span></div>
+        <div class="tier"><span class="tier-n">3冊</span><span class="tier-p">23,800<small>円</small></span></div>
+        <div class="tier"><span class="tier-n">5冊</span><span class="tier-p">27,800<small>円</small></span></div>
+      </div>
+      <p class="tax">価格は税抜です</p>
+      <ul>
+        <li>45の質問をまとめた記入冊子</li>
+        <li>A5判・32ページ・くるみ製本の本（1冊・3冊・5冊から）</li>
+        <li>原稿のご確認・修正1回</li>
+        <li>送料</li>
+      </ul>
+    </div>
+    <p class="note">あとからの増刷もご相談ください。<br>お支払いはお申し込み時に一括でお願いしています。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>お申し込みからお届けまで</h2>
+    <ol class="steps">
+      <li><span class="step-name">お申し込み・お支払い</span><span class="step-desc">お電話かメールでお申し込みください。</span></li>
+      <li><span class="step-name">質問の冊子が届く</span><span class="step-desc">45の質問をまとめた記入冊子をお送りします。</span></li>
+      <li><span class="step-name">書いて送り返す</span><span class="step-desc">ご自分のペースで記入し、同封の返信用封筒でお送りください。</span></li>
+      <li><span class="step-name">原稿のご確認</span><span class="step-desc">本の形に整えた原稿をご確認いただきます。修正は1回まで承ります。</span></li>
+      <li><span class="step-name">本のお届け</span><span class="step-desc">印刷・製本して、お届けします。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="wrap faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>よくあるご質問</h2>
+    <details><summary>文章を書くのが苦手です。</summary><p>上手に書かなくて大丈夫です。箇条書きでも、話すような言葉でもかまいません。読みやすく整えるのは、こちらの仕事です。</p></details>
+    <details><summary>全部の質問に答えないといけませんか？</summary><p>書けるところだけで大丈夫です。飛ばした質問があっても、本はお作りできます。</p></details>
+    <details><summary>前に作ってから、間があいても大丈夫ですか？</summary><p>大丈夫です。前の本がある方には、前回の未来史を読み返す質問をお送りします。初めての方も、同じように始められます。</p></details>
+    <details><summary>贈り物にできますか？</summary><p>できます。ご家族やご友人の節目に贈っていただけます。お申し込みのときにご相談ください。</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="closing">
+      <h2>今のあなたの言葉を、<br>１冊にのこしませんか。</h2>
+      <p>ご質問・ご相談だけでもお気軽にどうぞ。</p>
+      <div class="cta-row" style="margin-top:1.5rem">
+        <a class="btn btn-primary" href="/#contact">メールで申し込む・相談する</a>
+      </div>
+      <a class="tel" href="tel:05017855528">050-1785-5528</a>
+      <p class="tel-note">のこす言葉 受付</p>
+    </div>
+    <p class="backlink"><a href="/nokosukotoba/">のこす言葉のほかのプランを見る →</a></p>
+  </div>
+</section>
+
+<footer>© 2026 ミモザパートナーズ合同会社</footer>
+</body>
+</html>
