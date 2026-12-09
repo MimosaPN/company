@@ -197,9 +197,17 @@
     .closing{ padding:2rem 1.25rem; }
     .plan-price{ font-size:24px; }
   }
+
+.site-header{ display:flex; align-items:center; justify-content:space-between; max-width:960px; margin:0 auto; padding:1rem 1.5rem; }
+.site-header img{ height:64px; width:auto; display:block; }
+.site-header a.hd-tel{ font-size:13px; color:var(--ink); text-decoration:none; border:1.5px solid var(--ink); border-radius:999px; padding:.45rem 1rem; }
+.foot-logo{ display:block; margin:0 auto 1rem; height:120px; width:auto; }
+@media (max-width:640px){ .site-header img{ height:46px; } .site-header a.hd-tel{ display:none; } }
 </style>
 </head>
 <body>
+
+<div class="site-header"><a href="/nokosukotoba/"><img src="img/logo01_nokosu.png" alt="のこす言葉 Nokosu Kotoba"></a><a class="hd-tel" href="tel:05017855528">050-1785-5528</a></div>
 
 <header class="hero">
   <div class="wrap">
@@ -396,7 +404,7 @@
   </div>
 </section>
 
-<footer>© 2026 ミモザパートナーズ合同会社</footer>
+<footer><img class="foot-logo" src="img/logo02_nokosu.png" alt="のこす言葉">© 2026 ミモザパートナーズ合同会社</footer>
 
 </body>
 </html>
