@@ -8,16 +8,20 @@
 <title>ミモザパートナーズ合同会社</title>
 <style>
   /* ===== デザイントークン =====
-     palette : 生成りの紙(#FBF7EE) / 墨(#2A2723) / ミモザ黄(#E3B23C) / 葉のくすみ緑(#7C8466) / 影(#8A8270)
+     palette : 生成りの紙(#FBF7EE) / 墨(#2A2723) / ミモザ黄(#E3B23C) / 葉のくすみ緑(#5E654B) / 影(#6B6455)
      type    : 見出し=明朝(Noto Serif JP) 本文=ゴシック(Noto Sans JP)
-     signature: ミモザの小さな点（黄色の円）を見出しの印に使う */
+     signature: ミモザの小さな点（黄色の円）を見出しの印に使う
+     ※文字色はすべて背景とのコントラスト4.5:1以上 */
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root{
-    --paper:#FBF7EE; --ink:#2A2723; --mimosa:#E3B23C; --leaf:#7C8466; --muted:#8A8270;
-    --line:#E7DFC9;
+    --paper:#FBF7EE; --ink:#2A2723; --mimosa:#E3B23C; --mimosa-text:#8A6A12;
+    --leaf:#5E654B; --muted:#6B6455; --body:#3a3631;
+    --line:#E7DFC9; --card:#FFFDF8;
+    --nav-h:64px;
   }
+  html{ scroll-behavior:smooth; }
   body{
     font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--paper); color:var(--ink); line-height:1.8;
@@ -26,8 +30,32 @@
   .serif{ font-family:'Noto Serif JP',serif; }
   .wrap{ max-width:760px; margin:0 auto; padding:0 1.5rem; }
 
+  /* ナビ（上部固定） */
+  .site-nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(251,247,238,.94); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-nav .wrap{
+    height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  }
+  .nav-logo{
+    font-family:'Noto Serif JP',serif; font-weight:600; font-size:16px;
+    color:var(--ink); text-decoration:none; letter-spacing:.04em; white-space:nowrap;
+  }
+  .nav-links{ display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a{
+    font-size:14px; color:var(--ink); text-decoration:none; white-space:nowrap;
+    padding:4px 0; border-bottom:1.5px solid transparent; transition:border-color .15s;
+  }
+  .nav-links a:hover{ border-bottom-color:var(--mimosa); }
+  .nav-links .nav-cta{
+    padding:6px 14px; border:1px solid var(--ink); border-radius:999px;
+  }
+  .nav-links .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+
   /* ヒーロー */
-  .hero{ padding:6rem 0 4rem; text-align:center; }
+  .hero{ padding:5rem 0 4rem; text-align:center; }
   .hero .brand-mark{
     display:inline-block; width:10px; height:10px; border-radius:50%;
     background:var(--mimosa); margin-bottom:1.5rem;
@@ -36,66 +64,73 @@
   .hero h1{
     font-family:'Noto Serif JP',serif; font-weight:600;
     font-size:clamp(28px,6vw,40px); letter-spacing:.04em; line-height:1.4;
-    margin-top:2rem; margin-bottom:1.25rem;
+    margin-top:2rem; margin-bottom:1.25rem; word-break:auto-phrase;
   }
-  .hero .lead{ font-size:15px; color:var(--muted); letter-spacing:.02em; }
-  .hero .company{ font-size:13px; color:var(--muted); margin-top:2.5rem; letter-spacing:.08em; }
+  .hero .lead{ font-size:16px; color:var(--muted); letter-spacing:.02em; word-break:auto-phrase; }
+  .hero .company{ font-size:14px; color:var(--muted); margin-top:2.5rem; letter-spacing:.08em; }
 
   /* セクション共通 */
-  section{ padding:3.5rem 0; }
+  section{ padding:3.5rem 0; scroll-margin-top:var(--nav-h); }
   .eyebrow{
-    font-family:'Noto Serif JP',serif; font-size:12px; letter-spacing:.18em;
-    color:var(--mimosa); text-transform:uppercase; margin-bottom:.75rem;
+    font-family:'Noto Serif JP',serif; font-size:13px; letter-spacing:.18em;
+    color:var(--mimosa-text); text-transform:uppercase; margin-bottom:.75rem;
     display:flex; align-items:center; gap:8px;
   }
   .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--mimosa); }
   h2.sec-title{
     font-family:'Noto Serif JP',serif; font-weight:500; font-size:24px;
-    letter-spacing:.03em; margin-bottom:1.5rem; line-height:1.5;
+    letter-spacing:.03em; margin-bottom:1.5rem; line-height:1.5; word-break:auto-phrase;
   }
-  .prose p{ font-size:15px; margin-bottom:1rem; color:#3a3631; }
+  .prose p{ font-size:16px; margin-bottom:1rem; color:var(--body); }
   .prose p:last-child{ margin-bottom:0; }
 
   .divider{ height:1px; background:var(--line); border:none; }
 
   /* 事業カード */
-  .biz{ padding:2.5rem 0; border-bottom:1px solid var(--line); }
-  .biz:last-child{ border-bottom:none; }
+  .biz-list{ display:grid; gap:1.5rem; }
+  .biz{
+    background:var(--card); border:1px solid var(--line); border-top:3px solid var(--mimosa);
+    border-radius:14px; padding:2rem 2rem 1.75rem;
+  }
   .biz-name{
-    font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600;
-    margin-bottom:.25rem; letter-spacing:.03em;
+    font-family:'Noto Serif JP',serif; font-size:22px; font-weight:600;
+    margin-bottom:.5rem; letter-spacing:.03em;
   }
-  .biz-tag{ font-size:12px; color:var(--leaf); letter-spacing:.06em; margin-bottom:1rem; }
-  .biz-desc{ font-size:14.5px; color:#3a3631; margin-bottom:1.25rem; }
-  .biz-link{
-    display:inline-block; font-size:13px; color:var(--ink);
-    border-bottom:1.5px solid var(--mimosa); padding-bottom:2px; text-decoration:none;
-    transition:opacity .15s;
+  .biz-tag{
+    display:inline-block; font-size:13px; color:var(--leaf); letter-spacing:.04em;
+    background:#EEF0E7; border-radius:999px; padding:2px 12px; margin-bottom:1rem;
   }
-  .biz-link:hover{ opacity:.6; }
-  .menu{ list-style:none; margin:0 0 1.25rem; padding:0; }
+  .biz-desc{ font-size:15.5px; color:var(--body); margin-bottom:1.25rem; }
+  .menu{ list-style:none; margin:0 0 1.5rem; padding:0; }
   .menu li{ padding:.9rem 0; border-top:1px solid var(--line); }
-  .menu li:first-child{ border-top:none; }
   .menu-name{
-    display:block; font-family:'Noto Serif JP',serif; font-size:15px;
+    display:block; font-family:'Noto Serif JP',serif; font-size:16px;
     font-weight:600; margin-bottom:.2rem; letter-spacing:.02em;
   }
-  .menu-desc{ display:block; font-size:13.5px; color:#3a3631; }
-  .biz-links{ display:flex; flex-wrap:wrap; gap:1.5rem; }
+  .menu-desc{ display:block; font-size:15px; color:var(--body); }
+  .biz-links{ display:flex; flex-wrap:wrap; gap:.75rem; }
+  .biz-link{
+    display:inline-block; font-size:14px; text-decoration:none; letter-spacing:.03em;
+    padding:9px 20px; border-radius:999px; border:1px solid var(--ink); color:var(--ink);
+    transition:background .15s, color .15s;
+  }
+  .biz-link:hover{ background:var(--ink); color:var(--paper); }
+  .biz-link.primary{ background:var(--ink); color:var(--paper); }
+  .biz-link.primary:hover{ background:#46413a; }
 
   /* 会社概要 */
-  .facts{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  .facts{ width:100%; border-collapse:collapse; font-size:15px; }
   .facts th, .facts td{ text-align:left; padding:.85rem 0; vertical-align:top; border-bottom:1px solid var(--line); }
   .facts th{ width:120px; font-weight:500; color:var(--muted); white-space:nowrap; }
-  .facts td{ color:#3a3631; }
+  .facts td{ color:var(--body); }
 
   /* 問い合わせ */
   .contact{ background:#F5EFDF; border-radius:16px; padding:2.5rem 2rem; }
   .field{ margin-bottom:1.1rem; }
-  .field label{ display:block; font-size:13px; color:var(--muted); margin-bottom:.4rem; }
+  .field label{ display:block; font-size:14px; color:var(--muted); margin-bottom:.4rem; }
   .field input, .field textarea{
     width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:9px;
-    font-size:15px; font-family:inherit; background:#fff; color:var(--ink); outline:none;
+    font-size:16px; font-family:inherit; background:#fff; color:var(--ink); outline:none;
     transition:border-color .15s;
   }
   .field input:focus, .field textarea:focus{ border-color:var(--mimosa); }
@@ -108,23 +143,47 @@
   .submit-btn:disabled{ opacity:.6; cursor:default; }
 
   /* フッター */
-  footer{ text-align:center; padding:3rem 0 4rem; font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  footer{ text-align:center; padding:3rem 0 4rem; font-size:13px; color:var(--muted); letter-spacing:.06em; }
 
+  @media (max-width:600px){
+    :root{ --nav-h:96px; }
+    .site-nav .wrap{ flex-direction:column; justify-content:center; gap:.35rem; }
+    .nav-links{ gap:1.1rem; }
+    .nav-links a{ font-size:13.5px; }
+    .nav-links .nav-cta{ padding:3px 12px; }
+  }
   @media (max-width:480px){
-    .hero{ padding:4.5rem 0 3rem; }
+    .hero{ padding:3.5rem 0 3rem; }
+    .hero .lead br{ display:none; }
+    h2.sec-title{ font-size:21px; }
+    .biz{ padding:1.6rem 1.25rem 1.4rem; }
+    .contact{ padding:2rem 1.25rem; }
     .facts th{ width:96px; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<!-- ナビ -->
+<nav class="site-nav" aria-label="サイト内メニュー">
+  <div class="wrap">
+    <a class="nav-logo" href="#top">ミモザパートナーズ</a>
+    <ul class="nav-links">
+      <li><a href="#about">想い</a></li>
+      <li><a href="#work">事業</a></li>
+      <li><a href="#company">会社概要</a></li>
+      <li><a class="nav-cta" href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
 
   <!-- ① ヒーロー -->
   <header class="hero">
     <span class="brand-mark" aria-hidden="true"></span>
     <h1>言葉を、かたちに。<br>想いを、のこす。</h1>
-    
+
     <p class="lead">本づくりと、人生の節目に寄り添う言葉の制作、<br>そして現場の仕組みづくりを行っています。</p>
     <p class="company serif">ミモザパートナーズ合同会社</p>
   </header>
@@ -132,7 +191,7 @@
   <hr class="divider">
 
   <!-- ② 私たちについて -->
-  <section>
+  <section id="about">
     <p class="eyebrow">About us</p>
     <h2 class="sec-title">世に出すべき言葉を、世に出す。</h2>
     <div class="prose">
@@ -145,10 +204,11 @@
   <hr class="divider">
 
   <!-- ③ 事業紹介 -->
-  <section>
+  <section id="work">
     <p class="eyebrow">Our work</p>
     <h2 class="sec-title">事業について</h2>
 
+    <div class="biz-list">
     <div class="biz">
       <p class="biz-name">ミモザ堂</p>
       <p class="biz-tag">書籍出版サポート・出版コンサルティング</p>
@@ -164,7 +224,7 @@
         </li>
       </ul>
       <div class="biz-links">
-        <a class="biz-link" href="https://mimosa.mimosa-partners.com/" target="_blank" rel="noopener">お見積・詳細 →</a>
+        <a class="biz-link primary" href="https://mimosa.mimosa-partners.com/" target="_blank" rel="noopener">お見積・詳細 →</a>
         <a class="biz-link" href="https://mimosa.mimosa-partners.com/shop/" target="_blank" rel="noopener">オンラインショップ →</a>
       </div>
     </div>
@@ -174,10 +234,11 @@
       <p class="biz-tag">自分史の制作・冊子・リーフレット</p>
       <p class="biz-desc">歩いてきた時間を、ご本人の言葉で一冊の本に。プロのライターが取材し、書籍編集者が仕上げます。同じ原稿から、お別れの日に参列された方へお配りする一冊もおつくりします。</p>
       <div class="biz-links">
-        <a class="biz-link" href="/nokosukotoba/">サービス・料金 →</a>
+        <a class="biz-link primary" href="/nokosukotoba/">サービス・料金 →</a>
         <a class="biz-link" href="#contact">お問い合わせ →</a>
       </div>
     </div>
+
     <div class="biz">
       <p class="biz-name">業務改善・システム開発</p>
       <p class="biz-tag">受注・問い合わせ・見積・勤怠の仕組み化</p>
@@ -197,16 +258,17 @@
         </li>
       </ul>
       <div class="biz-links">
-        <a class="biz-link" href="/system/">実績を見る →</a>
+        <a class="biz-link primary" href="/system/">実績を見る →</a>
         <a class="biz-link" href="#contact">お問い合わせ →</a>
       </div>
+    </div>
     </div>
   </section>
 
   <hr class="divider">
 
   <!-- ④ 会社概要 -->
-  <section>
+  <section id="company">
     <p class="eyebrow">Company</p>
     <h2 class="sec-title">会社概要</h2>
     <table class="facts">
